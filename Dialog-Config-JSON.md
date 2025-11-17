@@ -183,7 +183,7 @@ Centre Right | "CR", "CenterRight", "CentreRight", "Center Right", "Centre R
 Bottom Left | "BL", "BottomLeft", "Bottom Left"
 Bottom Centre | "BC", "BottomCentre", "BottomCenter", "Bottom Centre", "Bottom Center"
 Bottom Right | "BR", "BottomRight", "Bottom Right"
-
+---
 ## Example JSON
 ```json
 {
