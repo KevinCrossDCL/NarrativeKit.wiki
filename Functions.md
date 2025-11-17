@@ -34,6 +34,7 @@ Each section includes:
   - `GetNKitDialogQueueName()`
   - `GetNKitDialogVisible()`
   - `SetNKitDialogQueueName()`
+- [Example](#example)
 ---
 # Initialisation
 ## `InitiateNKitDialogFromJSON(jsonPath$)`
@@ -154,4 +155,35 @@ endif
 Sets the queue name for the dialog.
 ```
 SetNKitDialogQueueName(dialog, "Level 1 Tutorial")
+```
+---
+# Example
+```
+#insert "../NarrativeKit/NarrativeKit.agc"
+
+local aelricImage as integer : aelricImage = LoadImage("images/aelric.png")
+local liraImage as integer : liraImage = LoadImage("images/lira.png")
+local morgImage as integer : morgImage = LoadImage("images/morg.png")
+
+global dialog as integer
+dialog = InitiateNKitDialogFromJSON("json/dialog-config.json")
+
+do
+	if (GetRawKeyPressed(32) = 1)
+		ClearNKitDialogQueue(dialog)
+		AddToNKitDialogQueue(dialog, aelricImage, "Aelric", "The runes are glowing again. That can’t be good.")
+		AddToNKitDialogQueue(dialog, liraImage, "Lira", "You said that last time, and we just triggered a light trap.")
+		AddToNKitDialogQueue(dialog, morgImage, "Morg", "Bah! Traps or not, the gem’s worth more than my cart of ale!")
+		AddToNKitDialogQueue(dialog, aelricImage, "Aelric", "If we don’t break the seal correctly, it’ll vaporize us and your ale.")
+		AddToNKitDialogQueue(dialog, liraImage, "Lira", "Alright, you two. Aelric handles the runes, Morg watches our backs.")
+		AddToNKitDialogQueue(dialog, morgImage, "Morg", "Fine. But if anything jumps out, I’m throwing you at it first, wizard!")
+		AddToNKitDialogQueue(dialog, aelricImage, "Aelric", "Noted. Now... everyone stay quiet, I’m starting the incantation.")
+		AddToNKitDialogQueue(dialog, liraImage, "Lira", "I swear, if this crystal whispers to me again, I’m done with magic quests.")
+				
+		StartNKitDialogQueue(dialog)
+	endif
+	
+	UpdateNKitDialog()
+	Sync()
+loop
 ```
